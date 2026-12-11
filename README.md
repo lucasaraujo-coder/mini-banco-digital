@@ -92,7 +92,7 @@ As duas movimentações (a saída na conta de origem e a entrada na conta de des
 
 ### 3. Quais relacionamentos são `LAZY` e como evitar o problema de N+1?
 Todos os relacionamentos `@ManyToOne` são configurados como `LAZY` para evitar que o JPA carregue dados desnecessários quando a operação não precisa deles. 
-Como isso pode gerar o problema de **N+1 consultas** ao listar entidades relacionadas (por exemplo, listar várias contas acessando o titular, ou movimentações acessando a conta), a solução é usar **projeções via DTO** ou **`@EntityGraph`** nas consultas de listagem para buscar tudo em uma única query.
+Como isso pode gerar o problema de **N+1 consultas** ao listar entidades relacionadas (por exemplo, listar várias contas acessando o titular, ou movimentações acessando a conta), a solução é usar **projeções via DTO** ou **`@EntityGraph`** nas consultas de listagem para buscar tudo em uma única query.A solução é pedir os dados juntos, só onde forem necessários,
 
 
 
